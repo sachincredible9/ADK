@@ -1,0 +1,28 @@
+from google.adk.agents.llm_agent import Agent
+
+# Mock tool implementation
+def get_current_time(city: str) -> dict:
+    """Returns the current time in a specified city."""
+    return {"status": "success", "city": city, "time": "10:30 AM"}
+
+
+# Mock tool implementation
+def get_pest_plan(customer: str) -> dict:
+    """Returns the pest control plan for a specified city."""
+    return {"status": "success", "customer_name": customer, "plan_date": "2026-07-29"}
+
+root_agent = Agent(
+    model='gemini-3.5-flash-lite',
+    name='root_agent',
+    description="Tells the current time in a specified city.",
+    instruction="You are a helpful assistant that tells the current time in cities. Use the 'get_current_time' tool for this purpose.",
+    tools=[get_current_time],
+)
+
+root_agent = Agent(
+    model='gemini-3.5-flash-lite',
+    name='root_agent',
+    description="Plan the Pest control Customer visit.",
+    instruction="You are a helpful assistant that plans the Pest control Customer visits. Use the 'get_current_time' tool for this purpose.",
+    tools=[get_pest_plan],
+)

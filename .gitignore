@@ -1,0 +1,20 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+.env/
+
+# Python cache & compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Sensitive configuration & API keys
+.env
+my_agent/.env
+multi_tool_agent/.env
+
+# macOS system files
+.DS_Store
